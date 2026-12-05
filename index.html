@@ -81,6 +81,9 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .zhint{color:#fff;opacity:.85;text-align:center;font:600 14px Nunito,sans-serif;margin:4px 16px 10px}
 @media(orientation:landscape){.zhint{display:none}}
 .zl{display:inline-flex;align-items:center;gap:6px}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none}
+body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@media print{body *{display:none!important}body::after{content:"Tài liệu chỉ xem online - Ngoại ngữ Holly";display:block!important;font:20px sans-serif;padding:40px}}
 </style>
 </head>
 <body>
@@ -154,6 +157,10 @@ document.getElementById('zin').onclick=()=>{delete zb.dataset.focus;const i=pf.g
 document.getElementById('zp').onclick=()=>{zs=Math.min(4,zs+0.5);zset();};
 document.getElementById('zm').onclick=()=>{zs=Math.max(1,zs-0.5);zset();};
 document.getElementById('zx').onclick=()=>{zoom.hidden=true;zb.innerHTML='';document.body.style.overflow='';};
+/* view-only */
+['contextmenu','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName!=='INPUT')e.preventDefault();}));
+document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['s','p','u'].includes(k))e.preventDefault();},true);
+aud.setAttribute('controlsList','nodownload');aud.addEventListener('contextmenu',e=>e.preventDefault());
 /* player */
 const player=document.getElementById('player'),pp=document.getElementById('pp'),pname=document.getElementById('pname'),seek=document.getElementById('seek'),tm=document.getElementById('tm');
 const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
